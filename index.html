@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantai Favorit Jawa Timur</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef3f7;
+            color: #333;
+        }
+
+        /* ==== HEADER ==== */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=60");
+            background-size: cover;
+            background-position: center;
+            padding: 90px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin: 0;
+            text-shadow: 2px 3px 12px rgba(0,0,0,0.6);
+        }
+
+        header p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* ==== SEARCH ==== */
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: -40px;
+        }
+
+        #search {
+            width: 100%;
+            padding: 15px;
+            border-radius: 40px;
+            font-size: 17px;
+            border: none;
+            outline: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* ==== GRID ==== */
+        .grid {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: 0.3s;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 22px;
+            color: #005f73;
+        }
+
+        .lokasi {
+            margin: 5px 0;
+            color: #666;
+            font-size: 15px;
+        }
+
+        .desc {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #002e38;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+</head>
+<body>
+
+<header>
+    <h1>Pantai Favorit di Jawa Timur</h1>
+    <p>Destinasi wisata pantai terbaik untuk liburan, foto, dan menikmati sunset.</p>
+</header>
+
+<div class="container">
+    <input type="text" id="search" placeholder="Cari pantai atau lokasi..." onkeyup="searchPantai()">
+
+    <div id="pantaiList" class="grid"></div>
+</div>
+
+<footer>
+    © 2025 Jelajah Jatim — Destinasi Wisata Jawa Timur
+</footer>
+
+
+<script>
+    // ===================
+    // DATA PANTAI JAWA TIMUR
+    // ===================
+    const pantaiData = [
+        {
+            nama: "Pantai Papuma",
+            lokasi: "Jember",
+            gambar: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Pantai berpasir putih dengan batu karang besar dan air biru jernih."
+        },
+        {
+            nama: "Pantai Balekambang",
+            lokasi: "Malang",
+            gambar: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Disebut Tanah Lot-nya Malang dengan pura di atas pulau kecil."
+        },
+        {
+            nama: "Pantai Gondo Mayit",
+            lokasi: "Blitar",
+            gambar: "https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Pantai eksotis dengan tebing dan pasir putih yang luas."
+        },
+        {
+            nama: "Pantai Sendiki",
+            lokasi: "Malang",
+            gambar: "https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Pantai tersembunyi dengan suasana tenang dan air biru kehijauan."
+        },
+        {
+            nama: "Pantai Tambakrejo",
+            lokasi: "Blitar",
+            gambar: "https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Pantai landai cocok untuk keluarga dengan area nelayan."
+        },
+        {
+            nama: "Pantai Kondang Merak",
+            lokasi: "Malang",
+            gambar: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Pantai alami dengan banyak ikan kecil dan hutan mangrove."
+        },
+        {
+            nama: "Pantai Tiga Warna",
+            lokasi: "Malang",
+            gambar: "https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=900&q=60",
+            deskripsi: "Terkenal karena gradasi warna laut: biru, hijau, dan putih."
+        }
+    ];
+
+    const list = document.getElementById("pantaiList");
+
+    // Render Data
+    function renderData(data) {
+        list.innerHTML = "";
+        data.forEach(p => {
+            list.innerHTML += `
+                <div class="card">
+                    <img src="${p.gambar}" alt="${p.nama}">
+                    <div class="card-content">
+                        <h3>${p.nama}</h3>
+                        <p class="lokasi">📍 ${p.lokasi}, Jawa Timur</p>
+                        <p class="desc">${p.deskripsi}</p>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    renderData(pantaiData);
+
+    // Fitur Search
+    function searchPantai() {
+        const keyword = document.getElementById("search").value.toLowerCase();
+        const hasil = pantaiData.filter(p =>
+            p.nama.toLowerCase().includes(keyword) ||
+            p.lokasi.toLowerCase().includes(keyword)
+        );
+        renderData(hasil);
+    }
+</script>
+
+</body>
+</html>
